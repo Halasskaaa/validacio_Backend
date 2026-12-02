@@ -1,11 +1,11 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException } from '@nestjs/common';
 import { IcecreamService } from './icecream.service.js';
 import { CreateIcecreamDto } from './dto/create-icecream.dto.js';
 import { UpdateIcecreamDto } from './dto/update-icecream.dto.js';
 
 @Controller('icecream')
 export class IcecreamController {
-  constructor(private readonly icecreamService: IcecreamService) {}
+  constructor(private readonly icecreamService: IcecreamService) { }
 
   @Post()
   create(@Body() createIcecreamDto: CreateIcecreamDto) {
@@ -18,17 +18,32 @@ export class IcecreamController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.icecreamService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    try {
+      return this.icecreamService.findOne(+id);
+    }
+    catch {
+      throw new NotFoundException("Nincs ilyen ID-jű fagyi az adatbázisban!");
+    }
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateIcecreamDto: UpdateIcecreamDto) {
-    return this.icecreamService.update(+id, updateIcecreamDto);
+  async update(@Param('id') id: string, @Body() updateIcecreamDto: UpdateIcecreamDto) {
+    try {
+      return this.icecreamService.update(+id, updateIcecreamDto);
+    }
+    catch {
+      throw new NotFoundException("Nincs ilyen ID-jű fagyi az adatbázisban!");
+    }
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.icecreamService.remove(+id);
+  async remove(@Param('id') id: string) {
+    try {
+      return this.icecreamService.remove(+id);
+    }
+    catch {
+      throw new NotFoundException("Nincs ilyen ID-jű fagyi az adatbázisban!");
+    }
   }
 }

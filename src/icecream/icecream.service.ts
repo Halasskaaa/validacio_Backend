@@ -8,22 +8,22 @@ export class IcecreamService {
   constructor(private readonly db: PrismaService) {}
   
   create(createIcecreamDto: CreateIcecreamDto) {
-    return 'This action adds a new icecream';
+    return this.db.iceCream.create({data:createIcecreamDto});
   }
 
   findAll() {
-    return `This action returns all icecream`;
+    return this.db.iceCream.findMany();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} icecream`;
+    return this.db.iceCream.findUnique({ where: { id } });
   }
 
   update(id: number, updateIcecreamDto: UpdateIcecreamDto) {
-    return `This action updates a #${id} icecream`;
+    return this.db.iceCream.update({ data: updateIcecreamDto, where: { id } });
   }
 
   remove(id: number) {
-    return `This action removes a #${id} icecream`;
+    return this.db.iceCream.delete({ where: { id } });
   }
 }
