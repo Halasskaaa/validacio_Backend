@@ -1,0 +1,26 @@
+import { Injectable } from '@nestjs/common';
+import { CreateIcecreamDto } from './dto/create-icecream.dto.js';
+import { UpdateIcecreamDto } from './dto/update-icecream.dto.js';
+
+@Injectable()
+export class IcecreamService {
+  create(createIcecreamDto: CreateIcecreamDto) {
+    return 'This action adds a new icecream';
+  }
+
+  findAll() {
+    return `This action returns all icecream`;
+  }
+
+  findOne(id: number) {
+    return `This action returns a #${id} icecream`;
+  }
+
+  update(id: number, updateIcecreamDto: UpdateIcecreamDto) {
+    return `This action updates a #${id} icecream`;
+  }
+
+  remove(id: number) {
+    return `This action removes a #${id} icecream`;
+  }
+}

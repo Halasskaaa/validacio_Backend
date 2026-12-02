@@ -18,11 +18,26 @@ enum CakeType {
   drummer
 }
 
+enum IceCreamType {
+  chocolate
+  strawberry
+  vanilla
+}
+
 model Cake {
   id          Int      @id @default(autoincrement())
   name        String
   price       Int // 0 is értelmes
   meret       Int // csak pozitív
   fajta       CakeType
+  lactoseFree Boolean @default(false)
+}
+
+model IceCream {
+  id          Int      @id @default(autoincrement())
+  name        String
+  price       Int // 0 is értelmes
+  sugar       Float // csak pozitív
+  flavour     IceCreamType
   lactoseFree Boolean @default(false)
 }
