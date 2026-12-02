@@ -11,3 +11,17 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+enum CakeType {
+  chocolate
+  strawberry
+  drummer
+}
+
+model Cake {
+  id          Int      @id @default(autoincrement())
+  name        String
+  price       Int // 0 is értelmes
+  meret       Int // csak pozitív
+  fajta       CakeType
+}
