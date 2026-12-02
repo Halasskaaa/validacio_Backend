@@ -24,4 +24,4 @@ model Cake {
   price       Int // 0 is értelmes
   meret       Int // csak pozitív
   fajta       CakeType
-} 
+}

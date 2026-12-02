@@ -1,11 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { CreateCakeDto } from './dto/create-cake.dto.js';
 import { UpdateCakeDto } from './dto/update-cake.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class CakesService {
+  constructor(private readonly db: PrismaService) {}
+  
   create(createCakeDto: CreateCakeDto) {
-    return 'This action adds a new cake';
+    return this.db.cake.create({data:createCakeDto})
   }
 
   findAll() {
