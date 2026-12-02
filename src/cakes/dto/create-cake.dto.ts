@@ -2,8 +2,8 @@ import { IsBoolean, IsEnum, IsInt, IsOptional, IsPositive, IsString, Min, MinLen
 import { CakeType } from "../../generated/prisma/enums.js";
 
 export class CreateCakeDto {
-    @IsString()
-    @MinLength(3)
+    @IsString({message: "A névnek szöveges típusúnak kell lennie!"})
+    @MinLength(3, {message: "A névnek legalább 3 karakter hosszúnak kell lennie!"})
     name: string;
 
     @IsInt()

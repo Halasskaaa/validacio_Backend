@@ -12,21 +12,25 @@ export class CakesService {
   }
 
   findAll() {
-    return `This action returns all cakes`;
+    return this.db.cake.findMany();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} cake`;
+    return this.db.cake.findUniqueOrThrow({
+      where: { id }
+    });
   }
 
   update(id: number, updateCakeDto: UpdateCakeDto) {
     return this.db.cake.update({
       data: updateCakeDto,
-      where: { id: id }
+      where: { id }
     })
   }
 
   remove(id: number) {
-    return `This action removes a #${id} cake`;
+    return this.db.cake.delete({
+      where: { id }
+    })
   }
 }

@@ -18,8 +18,12 @@ export class CakesController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.cakesService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    try {
+      return await this.cakesService.findOne(+id);
+    } catch {
+      throw new NotFoundException("Nincs ilyen ID-jű torta az adatbázisban!");
+    }
   }
 
   @Patch(':id')
@@ -32,7 +36,11 @@ export class CakesController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.cakesService.remove(+id);
+  async remove(@Param('id') id: string) {
+    try {
+      return await this.cakesService.remove(+id);
+    } catch {
+      throw new NotFoundException("Nincs ilyen ID-jű torta az adatbázisban!");
+    }
   }
 }
