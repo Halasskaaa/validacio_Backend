@@ -20,7 +20,10 @@ export class CakesService {
   }
 
   update(id: number, updateCakeDto: UpdateCakeDto) {
-    return `This action updates a #${id} cake`;
+    return this.db.cake.update({
+      data: updateCakeDto,
+      where: { id: id }
+    })
   }
 
   remove(id: number) {

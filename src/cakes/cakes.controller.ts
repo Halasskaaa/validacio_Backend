@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException } from '@nestjs/common';
 import { CakesService } from './cakes.service.js';
 import { CreateCakeDto } from './dto/create-cake.dto.js';
 import { UpdateCakeDto } from './dto/update-cake.dto.js';
@@ -23,8 +23,12 @@ export class CakesController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCakeDto: UpdateCakeDto) {
-    return this.cakesService.update(+id, updateCakeDto);
+  async update(@Param('id') id: string, @Body() updateCakeDto: UpdateCakeDto) {
+    try {
+      return await this.cakesService.update(+id, updateCakeDto);
+    } catch {
+      throw new NotFoundException("Nincs ilyen ID-jű torta az adatbázisban!");
+    }
   }
 
   @Delete(':id')
