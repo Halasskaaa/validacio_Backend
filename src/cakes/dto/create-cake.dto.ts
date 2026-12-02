@@ -1,4 +1,4 @@
-import { IsEnum, IsInt, IsPositive, IsString, Min, MinLength } from "class-validator";
+import { IsBoolean, IsEnum, IsInt, IsOptional, IsPositive, IsString, Min, MinLength } from "class-validator";
 import { CakeType } from "../../generated/prisma/enums.js";
 
 export class CreateCakeDto {
@@ -16,5 +16,9 @@ export class CreateCakeDto {
 
     @IsEnum(CakeType)
     fajta: CakeType;
+
+    @IsOptional()
+    @IsBoolean()
+    lactoseFree?: boolean;
 }
 
