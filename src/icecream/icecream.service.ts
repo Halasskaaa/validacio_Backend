@@ -1,9 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { CreateIcecreamDto } from './dto/create-icecream.dto.js';
 import { UpdateIcecreamDto } from './dto/update-icecream.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class IcecreamService {
+  constructor(private readonly db: PrismaService) {}
+  
   create(createIcecreamDto: CreateIcecreamDto) {
     return 'This action adds a new icecream';
   }
